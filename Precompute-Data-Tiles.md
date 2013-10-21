@@ -29,10 +29,10 @@ u88        EN          Dec 2009      9
 
 The bin definitions are expressed using the JSON format:
 ```
-lat/lon: {_type_, _binWidth_, _level_}
-nominal: {_type_}
-numeric: {_type_, _binWidth_, _min_, _max_, _level_}
-temporal: {_type_, _granularity_)
+lat/lon: {type, binWidth, level}
+nominal: {type}
+numeric: {type, binWidth, min, max, level}
+temporal: {type, granularity)
 ```
 
 The following is an exemplary specification of three-dimensional (lat,lon,user_id) data tiles:
