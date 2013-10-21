@@ -1,22 +1,39 @@
-Data tiles are multi-variate aggregation of data tables. For example, if you have a table inside your PostgreSQL database that records the amount of precipitation at different locations:
+Data tiles are multi-variate aggregation of data tables. For example, if you have a hypothetical table inside your PostgreSQL database that records information about tweets:
 
 ```
-Table precipitation (
-lat      double precision
-lon      double precision
-date     date
-amount   double precision
+Table tweets (
+user_id       character varying(20)
+language      character varying(2)
+lat           double precision
+lon           double precision
+date_time     timestamp
+retweets      integer
+favorites     integer
 )
 ```
 
-Let's say we want to compute three-dimensional lat-lon-amount data tiles, we need to first define bins for each of the three dimensions.
+To compute data tiles, we need to first define bins for each of the dimensions involved. imMens supports binning over five types of dimensions: numeric, nominal, lat, lon and temporal. Bins over _numeric_ dimensions are defined by a minimum value, a maximum value and a bin width. For example, the values of "retweets" may range from 0 to 1000 with a pre-defined bin width of 10, resulting in 100 bins. The current version of imMens supports uniform-width bins only. For _nominal_ dimensions such as "user_id" and "language", each unique value is a bin by default. For _geographic latitude and longitude_ dimensions (lat and lon coordinates), only one parameter is needed: the width of a bin expressed in the number of pixels in the **projected screen space**. Finally, we can define bins at multiple levels of abstraction for _temporal_ dimensions: year, month, day, hour, minute, second, etc. 
+
+A sample three-dimensional data tile for the dimension combination (user_id, language, date_time) may be something like this. Note that the current version of imMens supports only one type of aggregation: row count.
 
 ```
-lat      {binWidth: 2}
-lon      {}
-date     date
-amount   double precision
-)
+user_id    language    date_time     count
+-------------------------------------------
+u3355      EN          May 2008      25
+
+u90        ZH          Jan 2010      31
+
+u88        EN          Dec 2009      9
+
+... 
 ```
 
-examples here
+The bin definitions are expressed using the JSON format. The following is an exemplary specification of three-dimensional (lat,lon,user_id) data tiles:
+
+```
+{
+"lat": {type: lat, binWidth: 2, level: 4},
+"lon": {type: lon, binWidth: 2, level: 4},
+"user_id": {type: nominal},
+}
+```
