@@ -1,6 +1,6 @@
 # Getting Started #
 ## Precompute Data Tiles ##
-To visualize your datasets using imMens, you will need to first compute multi-variate data tiles. The tile-compute folder provides sample Java code that computes data tiles from a PostgreSQL database.  
+To visualize your datasets using imMens, you will need to first compute multi-variate data tiles. The tile-compute folder provides sample Java code that computes data tiles from a PostgreSQL database. (example data tiles: Brightkite and FAA)
 
 examples here
 
