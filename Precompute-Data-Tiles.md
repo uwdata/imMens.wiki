@@ -20,11 +20,8 @@ A sample three-dimensional data tile for the dimension combination (user_id, lan
 user_id    language    date_time     count
 -------------------------------------------
 u3355      EN          May 2008      25
-
 u90        ZH          Jan 2010      31
-
 u88        EN          Dec 2009      9
-
 ... 
 ```
 
