@@ -62,5 +62,5 @@ u88        EN          Dec 2009      9
 Assuming you have defined the specifications of data tile classes in a file (if you have multiple class specifications, put them in an array), run the following command to launch the tile generator with five arguments: the path to the specification file, the path of the output directory to store the generated tiles, postgres connection URL (which includes a host, a port and a database name, e.g. //localhost:5432/testdb), postgres user name and password.
 
 ```
-java -jar PostgresTileGenerator.jar <specification_file> <output_directory> <postgres_> <postgres_user> <postgres_password>
+java -jar PostgresTileGenerator.jar <specification_file> <output_directory> <postgres_url> <postgres_user> <postgres_password>
 ```
