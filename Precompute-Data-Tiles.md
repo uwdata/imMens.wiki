@@ -59,8 +59,8 @@ u88        EN          Dec 2009      9
 ... 
 ```
 
-Assuming you have defined the specifications of data tile classes in a file called _def.json_ (if you have multiple class specifications, put them in an array), run the following command to launch the tile generator:
+Assuming you have defined the specifications of data tile classes in a file (if you have multiple class specifications, put them in an array), run the following command to launch the tile generator with four arguments: the path to the specification file, the path of the output directory to store the generated tiles, postgres user name and password.
 
 ```
-java -jar postgres-tile-generator.jar "def.json" <output_directory> <postgres_user> <postgres_password>
+java -jar postgres-tile-generator.jar <specification_file> <output_directory> <postgres_user> <postgres_password>
 ```
