@@ -37,7 +37,7 @@ A **data tile class** is a specification of bins for multiple dimensions at part
 }
 ```
 
-Below is a sample three-dimensional data tile for the dimension combination (user_id, language, date_time) in a sparse table representation. Note that the current version of imMens supports only one type of aggregation: row count.
+Below is another data tile class specification and a sample data tile in a sparse table representation. Note that the current version of imMens supports only one type of aggregation: row count.
 
 ```
 specification:
@@ -59,4 +59,4 @@ u88        EN          Dec 2009      9
 ... 
 ```
 
-Assuming you have defined the bin specifications of data tile classes, 
+Assuming you have defined the specifications of data tile classes in a file called _def.json_ (if you have multiple class specifications, put them in an array), 
