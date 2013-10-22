@@ -27,9 +27,12 @@ The following is an exemplary specification of three-dimensional (lat,lon,user_i
 
 ```
 {
-"lat": {"type": "lat", "binWidth": 2, "level": 4},
-"lon": {"type": "lon", "binWidth": 2, "level": 4},
-"user_id": {"type": "nominal"},
+"table": "tweets",
+"dimensions": {
+              "lat": {"type": "lat", "binWidth": 2, "level": 4},
+              "lon": {"type": "lon", "binWidth": 2, "level": 4},
+              "user_id": {"type": "nominal"},
+              }
 }
 ```
 
@@ -42,6 +45,17 @@ Examples of bin specifications over other types of dimensions include:
 Below is a sample three-dimensional data tile for the dimension combination (user_id, language, date_time) in a sparse table representation. Note that the current version of imMens supports only one type of aggregation: row count.
 
 ```
+specification:
+{
+"table": "tweets",
+"dimensions": {
+              "user_id": {"type": "nominal"},
+              "language": {"type": "nominal"},
+              "date_time": {"type": "temporal", "granularity": "month"}
+              }
+}
+
+sample data tile:
 user_id    language    date_time     count
 -------------------------------------------
 u3355      EN          May 2008      25
