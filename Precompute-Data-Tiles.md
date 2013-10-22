@@ -16,17 +16,6 @@ To compute data tiles, we need to first define bins for each of the dimensions i
 
 For _nominal_ dimensions such as "user_id" and "language", each unique value is a bin by default. For _geographic latitude and longitude_ dimensions (lat and lon coordinates), two parameters are needed: the width of a bin expressed in the number of pixels in the **projected screen space**, and the zoom level. Finally, we can define bins at multiple levels of abstraction for _temporal_ dimensions: year, month, day, hour, minute, second, etc. 
 
-Below is a sample three-dimensional data tile for the dimension combination (user_id, language, date_time) in a sparse table representation. Note that the current version of imMens supports only one type of aggregation: row count.
-
-```
-user_id    language    date_time     count
--------------------------------------------
-u3355      EN          May 2008      25
-u90        ZH          Jan 2010      31
-u88        EN          Dec 2009      9
-... 
-```
-
 The bin definitions are expressed using the JSON format:
 ```
 lat/lon/numeric: {type, binWidth, level}
@@ -48,4 +37,15 @@ Examples of bin specifications over other types of dimensions include:
 ```
 "date_time": {"type": "temporal", "granularity": "month"},
 "retweets": {"type": "numeric", "binWidth": 10, "level": 3},
+```
+
+Below is a sample three-dimensional data tile for the dimension combination (user_id, language, date_time) in a sparse table representation. Note that the current version of imMens supports only one type of aggregation: row count.
+
+```
+user_id    language    date_time     count
+-------------------------------------------
+u3355      EN          May 2008      25
+u90        ZH          Jan 2010      31
+u88        EN          Dec 2009      9
+... 
 ```
