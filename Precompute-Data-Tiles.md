@@ -23,7 +23,7 @@ nominal: {type}
 temporal: {type, granularity)
 ```
 
-The following is an exemplary specification of three-dimensional (lat,lon,user_id) data tiles:
+A **data tile class** is a specification of bins for multiple dimensions at particular zoom levels. For the dimensions lat, lon, user_id and retweets, for example, this is an exemplary class specification:
 
 ```
 {
@@ -32,14 +32,9 @@ The following is an exemplary specification of three-dimensional (lat,lon,user_i
               "lat": {"type": "lat", "binWidth": 2, "level": 4},
               "lon": {"type": "lon", "binWidth": 2, "level": 4},
               "user_id": {"type": "nominal"},
+              "retweets": {"type": "numeric", "binWidth": 10, "level": 3},
               }
 }
-```
-
-Examples of bin specifications over other types of dimensions include:
-```
-"date_time": {"type": "temporal", "granularity": "month"},
-"retweets": {"type": "numeric", "binWidth": 10, "level": 3},
 ```
 
 Below is a sample three-dimensional data tile for the dimension combination (user_id, language, date_time) in a sparse table representation. Note that the current version of imMens supports only one type of aggregation: row count.
@@ -63,3 +58,5 @@ u90        ZH          Jan 2010      31
 u88        EN          Dec 2009      9
 ... 
 ```
+
+Assuming you have defined the bin specifications of data tile classes, 
