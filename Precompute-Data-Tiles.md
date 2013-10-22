@@ -12,7 +12,7 @@ favorites     integer
 )
 ```
 
-To compute data tiles, we need to first define bins for each of the dimensions involved. imMens supports binning over five types of dimensions: **numeric**, **nominal**, **lat**, **lon** and **temporal**. Bins over _numeric_ dimensions are defined by a minimum value, a maximum value and a bin width. For example, the values of "retweets" may range from 0 to 1000 with a pre-defined bin width of 100, resulting in 10 bins. The current version of imMens supports uniform-width bins only. Multiple levels of resolution can be defined by numeric bins. For example, a bin width of 100 for "retweets" may be zoom level 0, and at the finer granularity, we can define a smaller bin width of 50 at zoom level 1.  
+To compute data tiles, we need to first define bins for each of the dimensions involved. imMens supports binning over five types of dimensions: **numeric**, **nominal**, **lat**, **lon** and **temporal**. Bins over _numeric_ dimensions are defined by a choice of bin width. For example, the values of "retweets" may range from 0 to 1000 with a pre-defined bin width of 100, resulting in 10 bins. The current version of imMens supports uniform-width bins only. Multiple levels of resolution can be defined by numeric bins. For example, a bin width of 100 for "retweets" may be zoom level 0, and at the finer granularity, we can define a smaller bin width of 50 at zoom level 1.  
 
 For _nominal_ dimensions such as "user_id" and "language", each unique value is a bin by default. For _geographic latitude and longitude_ dimensions (lat and lon coordinates), two parameters are needed: the width of a bin expressed in the number of pixels in the **projected screen space**, and the zoom level. Finally, we can define bins at multiple levels of abstraction for _temporal_ dimensions: year, month, day, hour, minute, second, etc. 
 
@@ -29,9 +29,8 @@ u88        EN          Dec 2009      9
 
 The bin definitions are expressed using the JSON format:
 ```
-lat/lon: {type, binWidth, level}
+lat/lon/numeric: {type, binWidth, level}
 nominal: {type}
-numeric: {type, binWidth, min, max, level}
 temporal: {type, granularity)
 ```
 
@@ -39,14 +38,14 @@ The following is an exemplary specification of three-dimensional (lat,lon,user_i
 
 ```
 {
-"lat": {type: lat, binWidth: 2, level: 4},
-"lon": {type: lon, binWidth: 2, level: 4},
-"user_id": {type: nominal},
+"lat": {"type": "lat", "binWidth": 2, "level": 4},
+"lon": {"type": "lon", "binWidth": 2, "level": 4},
+"user_id": {"type": "nominal"},
 }
 ```
 
 Examples of bin specifications over other types of dimensions include:
 ```
-"date_time": {type: temporal, granularity: month},
-"retweets": {type: numeric, binWidth: 10, level: 3},
+"date_time": {"type": "temporal", "granularity": "month"},
+"retweets": {"type": "numeric", "binWidth": 10, "level": 3},
 ```
