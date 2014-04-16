@@ -11,7 +11,19 @@
 It is recommended to increase the Java heap size in the VM arguments under Run Configurations.
 6. Load the web application at this URL: http://localhost:8080/imMens/
 
-# Visualizing Your Own Dataset (incomplete) #
+# Interactions Supported in Demo Application #
+`brush`: move mouse  
+`select`: single click  
+`select a range or an area`: shift + click and drag  
+`clear selection` : click on an empty area  
+`zoom`: click on zoom controls  
+`zoom in and center on a location`: double click on the location   
+`pan`: drag  
+`change the lower and upper bounds of color mapping`: drag the range slider's endpoints   
+`toggle the scale of histograms and bar charts between linear and log-scale`: the “log-scale” checkbox
+
+
+# Visualizing Your Own Dataset (in progress) #
 The primary data reduction strategy used by imMens is binned aggregation. To use imMens visualize your own datasets, the first step is to define binning schemes for each of the dimensions of your data. See defining binning schemes for instructions.
 
 ## Data Tiles ##
