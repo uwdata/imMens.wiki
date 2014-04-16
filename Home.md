@@ -11,7 +11,7 @@
 It is recommended to increase the Java heap size in the VM arguments under Run Configurations.
 6. Load the web application at this URL: http://localhost:8080/imMens/
 
-# Interactions Supported in Demo Application #
+## Interactions Supported in Demo Application ##
 `brush`: move mouse  
 `select`: single click  
 `select a range or an area`: shift + click and drag  
