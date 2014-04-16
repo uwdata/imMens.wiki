@@ -4,7 +4,11 @@
 2. In Eclipse, Import _imMens (webapp)_ and _imMensPostgresConnector (tile-compute)_ as Existing Projects into Workspace
 3. Install [Run-Jetty-Run](https://code.google.com/p/run-jetty-run/)
 4. Open `ImmensServlet.java` in `src/servlet/`, in the method `public void init(ServletConfig config)`, edit the variable <tileBaseLocalURL> to be the path to the sample tile folder. This is to tell imMens where to look for pre-computed data tiles 
-5. Run `ImmensServlet.java` using the Run As -> Run Jetty menu option. The default port number is 8080. It is recommended to increase the Java heap size in the VM arguments under Run Configurations.
+5. Run `ImmensServlet.java` using the Run As -> Run Jetty menu option with the following configurations: 
+Port: (default is 8080) 
+Context: /imMens
+WebApp dir: WebContent 
+It is recommended to increase the Java heap size in the VM arguments under Run Configurations.
 6. Load the web application at this URL: http://localhost:8080/imMens/
 
 # Visualizing Your Own Dataset (incomplete) #
