@@ -3,7 +3,7 @@
 1. Unzip _sample_tiles.zip_ in the _sample-tiles_ folder, and note the absolute path to the tile folder
 2. In Eclipse, Import _imMens (webapp)_ and _imMensPostgresConnector (tile-compute)_ as Existing Projects into Workspace
 3. Install [Run-Jetty-Run](https://code.google.com/p/run-jetty-run/)
-4. Open `ImmensServlet.java` in `src/servlet/`, in the method `public void init(ServletConfig config)`, edit the variable <tileBaseLocalURL> to be the path to the sample tile folder. This is to tell imMens where to look for pre-computed data tiles 
+4. Open `ImmensServlet.java` in `src/servlet/`, in the method `public void init(ServletConfig config)`, edit the variable `tileBaseLocalURL` to be the path to the sample tile folder. This is to tell imMens where to look for pre-computed data tiles 
 5. Run `ImmensServlet.java` using the Run As -> Run Jetty menu option with the following configurations:  
 `Port: (default is 8080)`  
 `Context: /imMens`  
