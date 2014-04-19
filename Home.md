@@ -1,6 +1,6 @@
 # Getting Started #
 ## Running the demo application from Eclipse on localhost ##
-1. Unzip _sample_tiles.zip_ in the _sample-tiles_ folder, and note the absolute path to the tile folder. The _sample-tiles_ folder contains precomputed data tiles for selected combinations of dimensions in two datasets: [4.5 million user checkins on Brightkite](http://snap.stanford.edu/data/loc-brightkite.html), and [123.6 million on-time performance records for domestic US flights](http://stat-computing.org/dataexpo/2009/). 
+1. Unzip _sample_tiles.zip_ in the _sample-tiles_ folder, and note the absolute path to the tile folder. The _sample_tiles_ folder contains precomputed data tiles for selected combinations of dimensions in two datasets: [4.5 million user checkins on Brightkite](http://snap.stanford.edu/data/loc-brightkite.html), and [123.6 million on-time performance records for domestic US flights](http://stat-computing.org/dataexpo/2009/). 
 2. In Eclipse, Import _imMens (webapp)_ and _imMensPostgresConnector (tile-compute)_ as Existing Projects into Workspace
 3. Install [Run-Jetty-Run](https://code.google.com/p/run-jetty-run/)
 4. Open `ImmensServlet.java` in `src/servlet/`, in the method `public void init(ServletConfig config)`, edit the variable `tileBaseLocalURL` to be the path to the sample tile folder. This is to tell imMens where to look for pre-computed data tiles 
