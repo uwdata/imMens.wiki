@@ -1,5 +1,5 @@
 # Getting Started #
-## Running Demo Application from Eclipse ##
+## Running Demo Application from Eclipse on Localhost ##
 1. Unzip _sample_tiles.zip_ in the _sample-tiles_ folder, and note the absolute path to the tile folder
 2. In Eclipse, Import _imMens (webapp)_ and _imMensPostgresConnector (tile-compute)_ as Existing Projects into Workspace
 3. Install [Run-Jetty-Run](https://code.google.com/p/run-jetty-run/)
