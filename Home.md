@@ -24,7 +24,7 @@ It is recommended to increase the Java heap size in the VM arguments under Run C
 
 
 # Visualizing Your Own Dataset (in progress) #
-The primary data reduction strategy used by imMens is binned aggregation. To use imMens on your own datasets, the first step is to define binning schemes for each of the dimensions of your data. See defining binning schemes for instructions.
+The primary data reduction strategy used by imMens is binned aggregation. To use imMens on your own datasets, the first step is to define binning schemes for each of the dimensions of your data. See [defining binning schemes](https://github.com/uwdata/imMens/wiki/Define-Binning-Schemes) for instructions.
 
 ## Data tiles ##
 To visualize your datasets using imMens, you will need to first compute data tiles. For a description of what a data tile is, refer to the [paper](http://vis.stanford.edu/files/2013-imMens-EuroVis.pdf). 
